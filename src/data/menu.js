@@ -1,0 +1,452 @@
+// ============================================================================
+// ARCHIVO DE DATOS DE LA CARTA
+// ----------------------------------------------------------------------------
+// Este es el ÚNICO archivo que necesitas editar para agregar, quitar o
+// modificar categorías y productos. El diseño y las animaciones NO cambian
+// sin importar qué agregues aquí.
+//
+// Para poner tus propias fotos: coloca el archivo de imagen dentro de
+// /public/images/ y escribe la ruta como '/images/nombre-archivo.jpg'
+// Si no hay foto (o la ruta falla), la tarjeta muestra automáticamente un
+// fondo elegante con el emoji de la categoría, así nunca se ve rota.
+// ============================================================================
+
+export const CATEGORIES = [
+  {
+    id: 'hamburguesas',
+    emoji: '🍔',
+    label: { es: 'Hamburguesas', en: 'Burgers' },
+    hero: { es: 'Carne casera a la parrilla', en: 'Home-style grilled beef' },
+    heroImage: '/images/hero-hamburguesas.jpg',
+    intro: 'zoom-smoke',
+    bg: 'embers',
+  },
+  {
+    id: 'perros',
+    emoji: '🌭',
+    label: { es: 'Perros', en: 'Hot Dogs' },
+    hero: { es: 'Clásicos de siempre', en: 'Timeless classics' },
+    heroImage: '/images/hero-perros.jpg',
+    intro: 'fade',
+    bg: 'warm',
+  },
+  {
+    id: 'pepitos',
+    emoji: '🥙',
+    label: { es: 'Pepitos', en: 'Pepitos' },
+    hero: { es: 'Envueltos y rellenos', en: 'Wrapped & loaded' },
+    heroImage: '/images/hero-pepitos.jpg',
+    intro: 'slide-up',
+    bg: 'smoke',
+  },
+  {
+    id: 'arepas',
+    emoji: '🫓',
+    label: { es: 'Arepas', en: 'Arepas' },
+    hero: { es: 'Rellenas a la venezolana', en: 'Venezuelan style, loaded' },
+    heroImage: '/images/hero-arepas.jpg',
+    intro: 'reveal',
+    bg: 'warm',
+  },
+  {
+    id: 'cachapas',
+    emoji: '🌽',
+    label: { es: 'Cachapas', en: 'Cachapas' },
+    hero: { es: 'Dulces de maíz venezolanas', en: 'Sweet Venezuelan corn cakes' },
+    heroImage: '/images/hero-cachapas.jpg',
+    intro: 'fade',
+    bg: 'warm',
+  },
+  {
+    id: 'alitas',
+    emoji: '🍗',
+    label: { es: 'Alitas', en: 'Wings' },
+    hero: { es: 'Deliciosas y crocantes', en: 'Crispy & delicious' },
+    heroImage: '/images/hero-alitas.jpg',
+    intro: 'smoke',
+    bg: 'orange-dark',
+  },
+  {
+    id: 'salchipapas',
+    emoji: '🍟',
+    label: { es: 'Salchipapas', en: 'Salchipapas' },
+    hero: { es: 'Para todos los gustos', en: 'Something for everyone' },
+    heroImage: '/images/hero-salchipapas.jpg',
+    intro: 'fade',
+    bg: 'smoke',
+  },
+  {
+    id: 'bebidas',
+    emoji: '🥤',
+    label: { es: 'Bebidas', en: 'Drinks' },
+    hero: { es: 'Frescas y naturales', en: 'Fresh & natural' },
+    heroImage: '/images/hero-bebidas.jpg',
+    intro: 'bubbles',
+    bg: 'bubbles',
+  },
+  {
+    id: 'parrillas',
+    emoji: '🥩',
+    label: { es: 'Parrillas', en: 'Grill' },
+    hero: { es: 'Fin de semana en brasa', en: 'Weekend on the grill' },
+    heroImage: '/images/hero-parrillas.jpg',
+    intro: 'zoom-smoke',
+    bg: 'embers',
+  },
+  {
+    id: 'tequenos',
+    emoji: '🧀',
+    label: { es: 'Tequeños', en: 'Tequeños' },
+    hero: { es: 'Delicioso para compartir', en: 'Delicious to share' },
+    heroImage: '/images/hero-tequenos.jpg',
+    intro: 'fade',
+    bg: 'warm',
+  },
+]
+
+// tags: 'bestseller' | 'new' | 'chef'
+export const PRODUCTS = {
+  hamburguesas: [
+    {
+      id: 'burg-clasica',
+      name: { es: 'Clásica', en: 'Classic' },
+      desc: {
+        es: 'Carne casera a la parrilla 110gr, papas fritas o al hilo, cremas, ensalada.',
+        en: 'Home-style grilled beef 110gr, fries, house sauces, fresh salad.',
+      },
+      price: 8,
+      image: '/images/burg-clasica.jpg',
+      ingredients: {
+        es: ['Carne casera 110gr', 'Pan artesanal', 'Papas fritas o al hilo', 'Cremas de la casa', 'Ensalada fresca'],
+        en: ['House beef patty 110gr', 'Artisan bun', 'Fries or shoestring fries', 'House sauces', 'Fresh salad'],
+      },
+      tags: [],
+    },
+    {
+      id: 'burg-de-la-casa',
+      name: { es: 'De la Casa', en: "Chef's Burger" },
+      desc: {
+        es: 'Carne 110gr, huevo, jamón, queso, tocino, papas al hilo, aros de cebolla con salsa BBQ.',
+        en: 'Beef 110gr, egg, ham, cheese, bacon, shoestring fries, BBQ onion rings.',
+      },
+      price: 18,
+      image: '/images/burg-casa.jpg',
+      ingredients: {
+        es: ['Carne 110gr', 'Huevo', 'Jamón', 'Queso', 'Tocino', 'Aros de cebolla BBQ', 'Papas al hilo', 'Ensalada'],
+        en: ['Beef 110gr', 'Egg', 'Ham', 'Cheese', 'Bacon', 'BBQ onion rings', 'Shoestring fries', 'Salad'],
+      },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'burg-4-quesos',
+      name: { es: '4 Quesos', en: 'Four Cheese' },
+      desc: {
+        es: 'Carne 120gr, queso cheddar, mozzarella, suizo y crema de queso cheddar.',
+        en: 'Beef 120gr, cheddar, mozzarella, swiss cheese and cheddar cream.',
+      },
+      price: 22,
+      image: '/images/burg-4quesos.jpg',
+      ingredients: {
+        es: ['Carne 120gr', 'Queso cheddar', 'Queso mozzarella', 'Queso suizo', 'Crema de queso cheddar', 'Huevo', 'Jamón', 'Tocino'],
+        en: ['Beef 120gr', 'Cheddar cheese', 'Mozzarella', 'Swiss cheese', 'Cheddar cream', 'Egg', 'Ham', 'Bacon'],
+      },
+      tags: ['chef'],
+    },
+    {
+      id: 'burg-criminal',
+      name: { es: 'Criminal', en: 'Criminal' },
+      desc: {
+        es: 'Doble carne, full tocino, full queso cheddar, maíz, huevo, jamón.',
+        en: 'Double beef, extra bacon, extra cheddar, corn, egg, ham.',
+      },
+      price: 28,
+      image: '/images/burg-criminal.jpg',
+      ingredients: {
+        es: ['Doble carne', 'Full tocino', 'Full queso cheddar', 'Maíz', 'Huevo', 'Jamón', 'Papas al hilo'],
+        en: ['Double beef', 'Extra bacon', 'Extra cheddar', 'Corn', 'Egg', 'Ham', 'Shoestring fries'],
+      },
+      tags: ['new'],
+    },
+    {
+      id: 'burg-camion',
+      name: { es: 'Camión', en: 'The Truck' },
+      desc: {
+        es: 'Carne y pollo a la parrilla 450gr cada uno, huevos, jamón, queso, tocino y palta. Para 4 personas.',
+        en: 'Grilled beef & chicken 450gr each, eggs, ham, cheese, bacon and avocado. For 4 people.',
+      },
+      price: 78,
+      people: { es: '4 personas', en: '4 people' },
+      image: '/images/burg-camion.jpg',
+      ingredients: {
+        es: ['Carne a la parrilla 450gr', 'Pollo a la parrilla 450gr', 'Huevos', 'Jamón', 'Queso', 'Tocino', 'Palta', 'Maíz'],
+        en: ['Grilled beef 450gr', 'Grilled chicken 450gr', 'Eggs', 'Ham', 'Cheese', 'Bacon', 'Avocado', 'Corn'],
+      },
+      tags: ['chef'],
+    },
+  ],
+
+  perros: [
+    {
+      id: 'perro-sencillo',
+      name: { es: 'Sencillo', en: 'Simple' },
+      desc: { es: 'Ensalada de repollo y zanahoria, salchicha, papas al hilo, queso, cremas.', en: 'Cabbage & carrot slaw, sausage, shoestring fries, cheese, house sauces.' },
+      price: 6,
+      image: '/images/perro-sencillo.jpg',
+      ingredients: { es: ['Salchicha', 'Papas al hilo', 'Queso', 'Ensalada de repollo', 'Cremas'], en: ['Sausage', 'Shoestring fries', 'Cheese', 'Cabbage slaw', 'House sauces'] },
+      tags: [],
+    },
+    {
+      id: 'perro-de-la-casa',
+      name: { es: 'De la Casa', en: "Chef's Hot Dog" },
+      desc: { es: 'Doble salchicha, carne y pollo mechado, palta, maíz, tocino, cremas.', en: 'Double sausage, shredded beef & chicken, avocado, corn, bacon, house sauces.' },
+      price: 16,
+      image: '/images/perro-casa.jpg',
+      ingredients: { es: ['Doble salchicha', 'Carne mechada', 'Pollo mechado', 'Palta', 'Maíz', 'Tocino', 'Queso'], en: ['Double sausage', 'Shredded beef', 'Shredded chicken', 'Avocado', 'Corn', 'Bacon', 'Cheese'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'perro-q-perrazo',
+      name: { es: "Q'Perrazo", en: "Q'Perrazo" },
+      desc: { es: 'Doble salchicha, carne y pollo mechado, crema de queso cheddar, queso suizo rallado, maíz.', en: 'Double sausage, shredded beef & chicken, cheddar cream, grated swiss, corn.' },
+      price: 23,
+      image: '/images/perro-qperrazo.jpg',
+      ingredients: { es: ['Doble salchicha', 'Carne y pollo mechado', 'Queso mozzarella', 'Crema de queso cheddar', 'Queso suizo rallado', 'Maíz'], en: ['Double sausage', 'Shredded beef & chicken', 'Mozzarella', 'Cheddar cream', 'Grated swiss', 'Corn'] },
+      tags: ['chef'],
+    },
+  ],
+
+  pepitos: [
+    {
+      id: 'pepito-pepiperro',
+      name: { es: 'Pepiperro', en: 'Pepiperro' },
+      desc: { es: 'Carne, pollo y chancho a la parrilla, doble salchicha, papas al hilo, quesos.', en: 'Grilled beef, chicken & pork, double sausage, shoestring fries, cheeses.' },
+      price: 23,
+      image: '/images/pepito-pepiperro.jpg',
+      ingredients: { es: ['Carne, pollo y chancho a la parrilla', 'Doble salchicha', 'Queso rayado', 'Queso cheddar', 'Ensalada rayada'], en: ['Grilled beef, chicken & pork', 'Double sausage', 'Grated cheese', 'Cheddar', 'Shredded salad'] },
+      tags: [],
+    },
+    {
+      id: 'pepito-de-la-casa',
+      name: { es: 'De la Casa', en: "Chef's Pepito" },
+      desc: { es: 'Chancho, pollo y carne a la parrilla 500gr, jamón y tocino salteados, queso amarillo. Para 2.', en: 'Grilled pork, chicken & beef 500gr, sautéed ham & bacon, yellow cheese. For 2.' },
+      price: 37,
+      people: { es: '2 personas', en: '2 people' },
+      image: '/images/pepito-casa.jpg',
+      ingredients: { es: ['Carne, pollo y chancho a la parrilla 500gr', 'Jamón y tocino salteados', 'Queso amarillo', 'Papas al hilo', 'Ensalada'], en: ['Grilled beef, chicken & pork 500gr', 'Sautéed ham & bacon', 'Yellow cheese', 'Shoestring fries', 'Salad'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'pepito-especial',
+      name: { es: 'El Especial', en: 'The Special' },
+      desc: { es: 'Carne, pollo y chancho a la parrilla 500gr, jamón, queso, tocino, palta, huevo frito. Para 2.', en: 'Grilled beef, chicken & pork 500gr, ham, cheese, bacon, avocado, fried egg. For 2.' },
+      price: 37,
+      people: { es: '2 personas', en: '2 people' },
+      image: '/images/pepito-especial.jpg',
+      ingredients: { es: ['Carne, pollo y chancho a la parrilla 500gr', 'Jamón', 'Queso', 'Tocino', 'Palta', 'Huevo frito', 'Maíz'], en: ['Grilled beef, chicken & pork 500gr', 'Ham', 'Cheese', 'Bacon', 'Avocado', 'Fried egg', 'Corn'] },
+      tags: ['chef'],
+    },
+  ],
+
+  arepas: [
+    {
+      id: 'arepa-cabimera',
+      name: { es: 'Cabimera', en: 'Cabimera' },
+      desc: { es: 'Carne deshilachada, jamón, queso suizo, palta, huevo cocido, ensalada.', en: 'Shredded beef, ham, swiss cheese, avocado, boiled egg, salad.' },
+      price: 16,
+      image: '/images/arepa-cabimera.jpg',
+      ingredients: { es: ['Carne deshilachada', 'Jamón', 'Queso suizo', 'Palta', 'Huevo cocido', 'Ensalada'], en: ['Shredded beef', 'Ham', 'Swiss cheese', 'Avocado', 'Boiled egg', 'Salad'] },
+      tags: [],
+    },
+    {
+      id: 'arepa-cabimera-casa',
+      name: { es: 'Cabimera de la Casa', en: "Chef's Cabimera" },
+      desc: { es: 'Carne, pollo y chancho, jamón, queso suizo, palta, huevo cocido, maíz.', en: 'Beef, chicken & pork, ham, swiss cheese, avocado, boiled egg, corn.' },
+      price: 22,
+      image: '/images/arepa-cabimera-casa.jpg',
+      ingredients: { es: ['Carne, pollo y chancho', 'Jamón', 'Queso suizo', 'Palta', 'Huevo cocido', 'Maíz', 'Queso rallado'], en: ['Beef, chicken & pork', 'Ham', 'Swiss cheese', 'Avocado', 'Boiled egg', 'Corn', 'Grated cheese'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'arepa-arepita',
+      name: { es: 'Arepa Arepita', en: 'Arepa Arepita' },
+      desc: { es: 'Doble arepa, carne mechada, chorizo, jamón, quesos suizo y de mano, tocino, palta, huevo cocido.', en: 'Double arepa, shredded beef, chorizo, ham, swiss & hand cheese, bacon, avocado, boiled egg.' },
+      price: 28,
+      image: '/images/arepa-arepita.jpg',
+      ingredients: { es: ['Arepa x2', 'Carne mechada', 'Chorizo', 'Jamón', 'Queso suizo rallado', 'Queso de mano', 'Tocino', 'Queso cheddar', 'Palta', 'Huevo cocido'], en: ['Arepa x2', 'Shredded beef', 'Chorizo', 'Ham', 'Grated swiss cheese', 'Hand cheese', 'Bacon', 'Cheddar', 'Avocado', 'Boiled egg'] },
+      tags: ['chef', 'new'],
+    },
+  ],
+
+  cachapas: [
+    {
+      id: 'cachapa-queso-suizo',
+      name: { es: 'Queso Suizo', en: 'Swiss Cheese' },
+      desc: { es: 'Cachapa dulce de maíz rellena con queso suizo.', en: 'Sweet corn cachapa filled with swiss cheese.' },
+      price: 11,
+      image: '/images/cachapa-suizo.jpg',
+      ingredients: { es: ['Cachapa de maíz', 'Queso suizo'], en: ['Corn cachapa', 'Swiss cheese'] },
+      tags: [],
+    },
+    {
+      id: 'cachapa-tres-quesos',
+      name: { es: 'Cachapa Tres Quesos', en: 'Three Cheese Cachapa' },
+      desc: { es: 'Queso de mano, queso suizo, queso cheddar, natilla, tocino, maíz, palta.', en: 'Hand cheese, swiss cheese, cheddar, natilla cream, bacon, corn, avocado.' },
+      price: 25,
+      image: '/images/cachapa-tresquesos.jpg',
+      ingredients: { es: ['Cachapa de maíz', 'Queso de mano', 'Queso suizo', 'Queso cheddar', 'Natilla', 'Tocino', 'Maíz', 'Palta'], en: ['Corn cachapa', 'Hand cheese', 'Swiss cheese', 'Cheddar', 'Natilla cream', 'Bacon', 'Corn', 'Avocado'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'cachapa-de-la-casa',
+      name: { es: 'De la Casa', en: "Chef's Cachapa" },
+      desc: { es: 'Queso de mano, queso suizo, carne mechada, tocino, chancho y palta.', en: 'Hand cheese, swiss cheese, shredded beef, bacon, pork and avocado.' },
+      price: 30,
+      image: '/images/cachapa-casa.jpg',
+      ingredients: { es: ['Cachapa de maíz', 'Queso de mano', 'Queso suizo', 'Carne mechada', 'Tocino', 'Chancho frito', 'Palta'], en: ['Corn cachapa', 'Hand cheese', 'Swiss cheese', 'Shredded beef', 'Bacon', 'Fried pork', 'Avocado'] },
+      tags: ['chef'],
+    },
+  ],
+
+  alitas: [
+    {
+      id: 'alitas-pop-pop',
+      name: { es: 'Pop-Pop', en: 'Pop-Pop' },
+      desc: { es: '6 alitas apanadas y crocantes, papas fritas.', en: '6 crispy breaded wings, fries.' },
+      price: 17,
+      image: '/images/alitas-poppop.jpg',
+      ingredients: { es: ['6 alitas apanadas', 'Papas fritas'], en: ['6 breaded wings', 'Fries'] },
+      tags: [],
+    },
+    {
+      id: 'alitas-bbq',
+      name: { es: 'BBQ', en: 'BBQ' },
+      desc: { es: '6 alitas bañadas en salsa BBQ, papas fritas.', en: '6 wings tossed in BBQ sauce, fries.' },
+      price: 19,
+      image: '/images/alitas-bbq.jpg',
+      ingredients: { es: ['6 alitas', 'Salsa BBQ', 'Papas fritas'], en: ['6 wings', 'BBQ sauce', 'Fries'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'alitas-acevichadas',
+      name: { es: 'Acevichadas', en: 'Ceviche-style' },
+      desc: { es: '6 alitas bañadas en nuestra salsa acevichada, papas fritas.', en: '6 wings tossed in our ceviche-style sauce, fries.' },
+      price: 20,
+      image: '/images/alitas-acevichadas.jpg',
+      ingredients: { es: ['6 alitas', 'Salsa acevichada', 'Papas fritas'], en: ['6 wings', 'Ceviche-style sauce', 'Fries'] },
+      tags: ['new'],
+    },
+    {
+      id: 'alitas-de-la-casa',
+      name: { es: 'De la Casa', en: "Chef's Wings" },
+      desc: { es: '6 alitas bañadas en tártara especial, papas fritas.', en: '6 wings tossed in our special tartar sauce, fries.' },
+      price: 20,
+      image: '/images/alitas-casa.jpg',
+      ingredients: { es: ['6 alitas', 'Salsa tártara especial', 'Papas fritas'], en: ['6 wings', 'Special tartar sauce', 'Fries'] },
+      tags: ['chef'],
+    },
+  ],
+
+  salchipapas: [
+    {
+      id: 'salchi-clasica',
+      name: { es: 'Clásica', en: 'Classic' },
+      desc: { es: 'Hot dog, cremas, ensalada, queso rallado.', en: 'Hot dog, house sauces, salad, grated cheese.' },
+      price: 10,
+      image: '/images/salchi-clasica.jpg',
+      ingredients: { es: ['Papas fritas', 'Hot dog', 'Cremas', 'Ensalada', 'Queso rallado'], en: ['Fries', 'Hot dog', 'House sauces', 'Salad', 'Grated cheese'] },
+      tags: [],
+    },
+    {
+      id: 'salchi-pelua',
+      name: { es: 'Pelua', en: 'Pelua' },
+      desc: { es: 'Carne mechada, hot dog, chorizo, crema de queso cheddar, queso suizo, maíz.', en: 'Shredded beef, hot dog, chorizo, cheddar cream, swiss cheese, corn.' },
+      price: 26,
+      image: '/images/salchi-pelua.jpg',
+      ingredients: { es: ['Papas fritas', 'Carne mechada', 'Hot dog', 'Chorizo', 'Crema de queso cheddar', 'Queso suizo', 'Maíz'], en: ['Fries', 'Shredded beef', 'Hot dog', 'Chorizo', 'Cheddar cream', 'Swiss cheese', 'Corn'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'salchi-suprema',
+      name: { es: 'Suprema', en: 'Supreme' },
+      desc: { es: 'Parrilla completa, hot dog, chorizo, palta, huevo cocido, maíz, plátano frito. Para 5 personas.', en: 'Full grill, hot dog, chorizo, avocado, boiled egg, corn, fried plantain. For 5 people.' },
+      price: 95,
+      people: { es: '5 personas', en: '5 people' },
+      image: '/images/salchi-suprema.jpg',
+      ingredients: { es: ['Parrilla (carne, pollo, chancho)', 'Hot dog', 'Chorizo', 'Queso suizo rallado', 'Palta', 'Huevo cocido', 'Maíz', 'Jamón', 'Plátano frito', 'Guacamole'], en: ['Grill (beef, chicken, pork)', 'Hot dog', 'Chorizo', 'Grated swiss cheese', 'Avocado', 'Boiled egg', 'Corn', 'Ham', 'Fried plantain', 'Guacamole'] },
+      tags: ['chef'],
+    },
+  ],
+
+  bebidas: [
+    {
+      id: 'bebida-batido',
+      name: { es: 'Batido de Fresa', en: 'Strawberry Shake' },
+      desc: { es: 'Batido natural de fresa. Disponible también en mango, lúcuma, guanábana y guayaba.', en: 'Natural strawberry shake. Also available in mango, lúcuma, soursop and guava.' },
+      price: 11,
+      image: '/images/bebida-batido.jpg',
+      ingredients: { es: ['Fresa natural', 'Leche', 'Hielo'], en: ['Fresh strawberry', 'Milk', 'Ice'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'bebida-limonada-suiza',
+      name: { es: 'Limonada Suiza Brazilera', en: 'Swiss-Brazilian Limeade' },
+      desc: { es: 'Limonada cremosa estilo suizo, versión brazilera. También en maracumango y fresa.', en: 'Creamy Swiss-style limeade, Brazilian version. Also in passionfruit-mango and strawberry.' },
+      price: 10,
+      image: '/images/bebida-limonada.jpg',
+      ingredients: { es: ['Limón', 'Leche condensada', 'Hielo'], en: ['Lime', 'Condensed milk', 'Ice'] },
+      tags: ['new'],
+    },
+    {
+      id: 'bebida-cerveza',
+      name: { es: 'Cerveza Artesanal', en: 'Craft Beer' },
+      desc: { es: 'Cusqueña, Polar, Pilsen, Heineken o Corona bien heladas.', en: 'Cusqueña, Polar, Pilsen, Heineken or Corona, ice cold.' },
+      price: 10,
+      image: '/images/bebida-cerveza.jpg',
+      ingredients: { es: ['Cerveza a elección'], en: ['Beer of your choice'] },
+      tags: [],
+    },
+  ],
+
+  parrillas: [
+    {
+      id: 'parrilla-personal',
+      name: { es: 'Parrilla Personal', en: 'Personal Grill' },
+      desc: { es: 'Carne, pollo y chancho a la parrilla, queso, chorizo, papas fritas, hallaquita, ensalada, palta.', en: 'Grilled beef, chicken & pork, cheese, chorizo, fries, hallaquita, salad, avocado.' },
+      price: 30,
+      image: '/images/parrilla-personal.jpg',
+      ingredients: { es: ['Carne a la parrilla', 'Pollo a la parrilla', 'Chancho a la parrilla', 'Queso', 'Chorizo', 'Papas fritas', 'Hallaquita', 'Ensalada', 'Palta'], en: ['Grilled beef', 'Grilled chicken', 'Grilled pork', 'Cheese', 'Chorizo', 'Fries', 'Hallaquita', 'Salad', 'Avocado'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'parrilla-familiar',
+      name: { es: 'Parrilla Familiar', en: 'Family Grill' },
+      desc: { es: 'La misma parrilla completa, tamaño familiar. Para 4 o 5 personas. Disponible sábado y domingo.', en: 'The same full grill, family size. For 4-5 people. Available Saturday & Sunday.' },
+      price: 95,
+      people: { es: '4-5 personas', en: '4-5 people' },
+      image: '/images/parrilla-familiar.jpg',
+      ingredients: { es: ['Carne, pollo y chancho a la parrilla', 'Queso', 'Chorizo', 'Papas fritas', 'Hallaquita', 'Ensalada', 'Palta'], en: ['Grilled beef, chicken & pork', 'Cheese', 'Chorizo', 'Fries', 'Hallaquita', 'Salad', 'Avocado'] },
+      tags: ['chef'],
+    },
+  ],
+
+  tequenos: [
+    {
+      id: 'tequenos-queso',
+      name: { es: 'Tequeños de Queso', en: 'Cheese Tequeños' },
+      desc: { es: 'Los clásicos tequeños venezolanos, crocantes por fuera y con queso derretido por dentro.', en: 'Classic Venezuelan tequeños, crispy outside, melted cheese inside.' },
+      price: 9,
+      image: '/images/tequenos-queso.jpg',
+      ingredients: { es: ['Masa crocante', 'Queso derretido'], en: ['Crispy dough', 'Melted cheese'] },
+      tags: ['bestseller'],
+    },
+    {
+      id: 'tequenos-tajadas-tres-quesos',
+      name: { es: 'Tajadas Tres Quesos', en: 'Three Cheese Plantain' },
+      desc: { es: 'Tajadas de plátano maduro con queso suizo, mozzarella y cheddar gratinado.', en: 'Sweet plantain slices with swiss, mozzarella and gratinated cheddar.' },
+      price: 18,
+      image: '/images/tequenos-tajadas.jpg',
+      ingredients: { es: ['Plátano maduro', 'Queso suizo', 'Queso mozzarella', 'Queso cheddar'], en: ['Sweet plantain', 'Swiss cheese', 'Mozzarella', 'Cheddar cheese'] },
+      tags: ['new'],
+    },
+  ],
+}
